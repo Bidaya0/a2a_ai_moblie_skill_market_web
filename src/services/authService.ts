@@ -10,7 +10,7 @@ import type { UserInfo } from '@/types/auth';
 const SECONDME_CLIENT_ID = import.meta.env.VITE_SECONDME_CLIENT_ID || '461b497d-6b85-49fc-9143-7ca986c5fdaf';
 const SECONDME_AUTH_URL = 'https://go.second.me/oauth/';
 // redirect_uri 指向后端 callback 端点（后端会用 client_secret 换取 token）
-const OAUTH_REDIRECT_URI = import.meta.env.VITE_OAUTH_REDIRECT_URI || 'http://localhost:8000/api/auth/callback';
+const OAUTH_REDIRECT_URI = import.meta.env.VITE_OAUTH_REDIRECT_URI || 'https://ai-moblie-skill-market-web.preview.tencent-zeabur.cn/api/auth/callback';
 
 /**
  * 生成随机 state 字符串（用于 CSRF 防护）
