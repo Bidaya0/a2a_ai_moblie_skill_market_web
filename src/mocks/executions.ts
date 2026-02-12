@@ -1,0 +1,220 @@
+/**
+ * 执行记录 Mock 数据
+ * 数据格式参考 custom.action.result 事件结构
+ */
+
+import type { SkillExecution } from '@/types/execution';
+
+// 使用 picsum.photos 生成模拟截图（竖屏手机比例 9:16）
+const mockScreenshot = (seed: number) => `https://picsum.photos/seed/${seed}/360/640`;
+
+export const mockExecutions: SkillExecution[] = [
+  // ---- 1. 成功的执行记录（完整步骤+截图） ----
+  {
+    executionId: 'exec_8a7b2',
+    skillId: 'mkt_001',
+    skillName: '微信朋友圈自动点赞',
+    callerId: 'user_001',
+    providerId: 'user_002',
+    deviceName: 'Pixel 6 Pro',
+    input: { count: 10 },
+    status: 'completed',
+    success: true,
+    message: '成功点赞 10 条朋友圈动态',
+    pointsCharged: 10,
+    createdAt: Date.now() - 120000,
+    startedAt: Date.now() - 120000,
+    completedAt: Date.now() - 75000,
+    result: {
+      instruction: '自动浏览朋友圈并对前10条内容进行点赞',
+      stepCount: 6,
+      executionTimeMs: 45000,
+      steps: [
+        {
+          step: 1,
+          action: '启动微信',
+          actionType: 'launch',
+          screenshot: mockScreenshot(101),
+          timestamp: Date.now() - 120000,
+          duration: 2500,
+          success: true,
+        },
+        {
+          step: 2,
+          action: '点击"发现"标签',
+          actionType: 'click',
+          screenshot: mockScreenshot(102),
+          timestamp: Date.now() - 117500,
+          duration: 800,
+          success: true,
+        },
+        {
+          step: 3,
+          action: '点击"朋友圈"入口',
+          actionType: 'click',
+          screenshot: mockScreenshot(103),
+          timestamp: Date.now() - 116700,
+          duration: 1200,
+          success: true,
+        },
+        {
+          step: 4,
+          action: '向下滚动浏览内容',
+          actionType: 'scroll',
+          screenshot: mockScreenshot(104),
+          timestamp: Date.now() - 115500,
+          duration: 3000,
+          success: true,
+        },
+        {
+          step: 5,
+          action: '定位第 1 条动态的点赞按钮',
+          actionType: 'locate',
+          screenshot: mockScreenshot(105),
+          timestamp: Date.now() - 112500,
+          duration: 500,
+          success: true,
+        },
+        {
+          step: 6,
+          action: '点击点赞（已完成 10 条）',
+          actionType: 'click',
+          screenshot: mockScreenshot(106),
+          timestamp: Date.now() - 112000,
+          duration: 15000,
+          success: true,
+        },
+      ],
+    },
+  },
+
+  // ---- 2. 进行中的执行记录（部分步骤） ----
+  {
+    executionId: 'exec_9c2d4',
+    skillId: 'mkt_002',
+    skillName: '抖音视频数据采集',
+    callerId: 'user_001',
+    providerId: 'user_003',
+    deviceName: 'Samsung S21',
+    input: { videoUrl: 'https://douyin.com/xxx' },
+    status: 'running',
+    pointsCharged: 25,
+    message: '正在采集评论数据...',
+    createdAt: Date.now() - 30000,
+    startedAt: Date.now() - 25000,
+    result: {
+      instruction: '指定视频链接，自动采集前500条评论内容',
+      stepCount: 5,
+      executionTimeMs: 0, // 还在执行中
+      steps: [
+        {
+          step: 1,
+          action: '启动抖音',
+          actionType: 'launch',
+          screenshot: mockScreenshot(201),
+          timestamp: Date.now() - 25000,
+          duration: 3000,
+          success: true,
+        },
+        {
+          step: 2,
+          action: '打开指定视频链接',
+          actionType: 'click',
+          screenshot: mockScreenshot(202),
+          timestamp: Date.now() - 22000,
+          duration: 2000,
+          success: true,
+        },
+        {
+          step: 3,
+          action: '展开评论区',
+          actionType: 'click',
+          screenshot: mockScreenshot(203),
+          timestamp: Date.now() - 20000,
+          duration: 1500,
+          success: true,
+        },
+        {
+          step: 4,
+          action: '滚动采集评论中...',
+          actionType: 'scroll',
+          screenshot: mockScreenshot(204),
+          timestamp: Date.now() - 18500,
+          // 无 duration 表示还在执行
+        },
+      ],
+    },
+  },
+
+  // ---- 3. 失败的执行记录（步骤中断） ----
+  {
+    executionId: 'exec_1f3a5',
+    skillId: 'mkt_003',
+    skillName: '京东商品详情抓取',
+    callerId: 'user_001',
+    providerId: 'user_004',
+    deviceName: 'Xiaomi 13',
+    input: { keyword: '蓝牙耳机' },
+    status: 'failed',
+    success: false,
+    message: '任务执行失败：无法定位商品列表元素',
+    pointsCharged: 0,
+    errorMessage: 'Error: Element not found - #product-list',
+    createdAt: Date.now() - 900000,
+    startedAt: Date.now() - 900000,
+    completedAt: Date.now() - 888000,
+    result: {
+      instruction: '搜索蓝牙耳机并抓取前5个商品详情',
+      stepCount: 5,
+      executionTimeMs: 12000,
+      steps: [
+        {
+          step: 1,
+          action: '启动京东 APP',
+          actionType: 'launch',
+          screenshot: mockScreenshot(301),
+          timestamp: Date.now() - 900000,
+          duration: 3500,
+          success: true,
+        },
+        {
+          step: 2,
+          action: '点击搜索框',
+          actionType: 'click',
+          screenshot: mockScreenshot(302),
+          timestamp: Date.now() - 896500,
+          duration: 800,
+          success: true,
+        },
+        {
+          step: 3,
+          action: '输入"蓝牙耳机"',
+          actionType: 'input',
+          screenshot: mockScreenshot(303),
+          timestamp: Date.now() - 895700,
+          duration: 1200,
+          success: true,
+        },
+        {
+          step: 4,
+          action: '点击搜索按钮',
+          actionType: 'click',
+          screenshot: mockScreenshot(304),
+          timestamp: Date.now() - 894500,
+          duration: 2000,
+          success: true,
+        },
+        {
+          step: 5,
+          action: '定位商品列表',
+          actionType: 'locate',
+          screenshot: mockScreenshot(305),
+          timestamp: Date.now() - 892500,
+          duration: 4500,
+          success: false,
+          errorMessage: 'Element not found: #product-list (超时 4500ms)',
+        },
+      ],
+    },
+  },
+];
